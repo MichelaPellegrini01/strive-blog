@@ -3,7 +3,6 @@ import { Button, Container, Form } from "react-bootstrap";
 import { Editor } from 'react-draft-wysiwyg';
 import 'react-draft-wysiwyg/dist/react-draft-wysiwyg.css';
 import "./styles.css";
-import { convertToRaw } from "draft-js"
 import draftToHtml from "draftjs-to-html"
 import { useNavigate, useSearchParams } from "react-router-dom";
 
@@ -14,7 +13,6 @@ const NewBlogPost = props => {
   const [text, setText] = useState("");
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Lifestyle");
-  const [authorName, setAuthorName] = useState("");
   const [coverUrl, setCoverUrl] = useState("");
   const [readTimeValue, setReadTimeValue] = useState(1);
 
@@ -42,10 +40,9 @@ const NewBlogPost = props => {
     fetchPost();
   }, [postId]);
 
-  const handleChange = useCallback(value => {
-    setText(draftToHtml(value));
-    console.log(text);
-  });
+  const handleChange = useCallback((value) => {
+  setText(draftToHtml(value));
+}, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -88,7 +85,7 @@ const NewBlogPost = props => {
 
       if (response.ok) {
 
-        const savedPost = await response.json()
+        await response.json()
 
 
         alert("Post creato con successo!");

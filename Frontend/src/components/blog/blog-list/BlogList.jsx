@@ -5,7 +5,6 @@ import BlogItem from "../blog-item/BlogItem";
 const BlogList = props => {
 
   const [blogPosts, setBlogPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -15,8 +14,6 @@ const BlogList = props => {
 
     const fetchBlogs = async () => {
       try {
-        setLoading(true);
-
         const response = await fetch(`${process.env.REACT_APP_SERVERURL}/blogPosts?page=${currentPage.toString()}`);
 
         if (!response.ok) throw new Error("Errore nel caricamento dei post");
@@ -37,7 +34,6 @@ const BlogList = props => {
       } catch (error) {
         console.error("Errore fetch:", error);
       } finally {
-        setLoading(false);
       }
     };
 

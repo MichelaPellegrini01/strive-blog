@@ -15,7 +15,7 @@ export default function BlogLike({ defaultLikes, onChange }) {
   };
   useEffect(() => {
     onChange && onChange(likes);
-  }, [iLikedThisArticle]);
+  },[likes, onChange]);
   return (
     <div>
       <Button
