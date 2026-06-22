@@ -13,6 +13,7 @@ const NewBlogPost = props => {
   const [text, setText] = useState("");
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("Lifestyle");
+  const [authorName, setAuthorName] = useState("");
   const [coverUrl, setCoverUrl] = useState("");
   const [readTimeValue, setReadTimeValue] = useState(1);
 
